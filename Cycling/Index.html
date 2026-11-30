@@ -91,6 +91,60 @@ nav a:hover {
             padding: 0 20px;
         }
 
+                /* Festival Overview Map Card */
+        .overview-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .overview-card h2 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.5rem;
+        }
+
+        .overview-card p {
+            color: #4a5568;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        /* Live Overview Map & Legend */
+        #overview-map {
+            height: 550px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            z-index: 1;
+        }
+
+        .map-legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-line {
+            display: inline-block;
+            width: 24px;
+            height: 4px;
+            border-radius: 2px;
+        }
         .section-title {
             text-align: center;
             margin-bottom: 30px;
@@ -405,6 +459,77 @@ nav a:hover {
         <p>&copy; 2026 Discover Selkirk by Bike. Happy Riding!<br>
         The Scottish Borders roads are wonderful to ride, but conditions change. These GPX files and route summaries are personal recommendations provided for guidance only—you are responsible for your own safety and navigation on the road.</p>
     </footer>
+<!-- Leaflet & GPX Scripts -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-gpx/1.7.0/gpx.min.js"></script>
 
+<script>
+    // Initialize map centred on Selkirk & the surrounding valleys
+    const overviewMap = L.map('overview-map').setView([55.52, -2.95], 10);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '© OpenStreetMap'
+    }).addTo(overviewMap);
+
+    // Prototype route list (Green = #10b981, Amber = #f59e0b, Red = #ef4444)
+    const festivalRoutes = [
+        { 
+            file: 'S8.gpx', 
+            title: 'Walk to Ettrick & Yarrow Show – Short 8', 
+            stats: '14 km • 170 m ascent • Easy',
+            url: 'S8.html', 
+            color: '#10b981' 
+        },
+        { 
+            file: 'M7.gpx', 
+            title: 'Medium Walk 7', 
+            stats: 'Moderate Grade',
+            url: 'M7.html', 
+            color: '#f59e0b' 
+        },
+        { 
+            file: 'H7.gpx', 
+            title: 'Ettrick Kirk to St Mary’s Kirkyard – Hard 7', 
+            stats: '18 km • 506 m ascent • Hard',
+            url: 'H7.html', 
+            color: '#ef4444' 
+        }
+    ];
+
+    // Load each GPX track onto the map
+    festivalRoutes.forEach(route => {
+        new L.GPX(route.file, {
+            async: true,
+            marker_options: { 
+                startIconUrl: '', 
+                endIconUrl: '', 
+                shadowUrl: '' 
+            },
+            polyline_options: {
+                color: route.color,
+                weight: 4,
+                opacity: 0.85
+            }
+        }).on('click', function(e) {
+            L.popup()
+                .setLatLng(e.latlng)
+                .setContent(`
+                    <div style="text-align:center; padding: 4px; min-width: 180px;">
+                        <strong style="color:#2c3e50; font-size:0.95rem;">${route.title}</strong><br>
+                        <span style="color:#64748b; font-size:0.8rem;">${route.stats}</span><br>
+                        <a href="${route.url}" style="display:inline-block; margin-top:8px; background:#10b981; color:white; padding:6px 12px; border-radius:5px; text-decoration:none; font-weight:bold; font-size:0.85rem;">
+                            View Walk Details →
+                        </a>
+                    </div>
+                `)
+                .openOn(overviewMap);
+        }).on('mouseover', function(e) {
+            e.layer.setStyle({ weight: 7, opacity: 1 });
+        }).on('mouseout', function(e) {
+            e.layer.setStyle({ weight: 4, opacity: 0.85 });
+        }).addTo(overviewMap);
+    });
+</script>
 </body>
 </html>
