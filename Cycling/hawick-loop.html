@@ -76,7 +76,7 @@
                 <canvas id="elevationChart"></canvas>
             </div>
 
-            <a href="hawick loop.gpx" download="hawick loop.gpx" class="btn">Download GPX File</a>
+            <a href="R3.gpx" download="hawick loop.gpx" class="btn">Download GPX File</a>
         </div>
     </div>
 
@@ -101,7 +101,7 @@
         const elevations = [];
 
         // Load specific GPX file for this page
-        new L.GPX('Hawick loop.gpx', {
+        new L.GPX('R3.gpx', {
             async: true,
             polyline_options: { color: '#10b981', weight: 5, opacity: 0.85 }
         }).on('loaded', function(e) {
