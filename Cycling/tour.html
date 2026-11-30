@@ -76,7 +76,7 @@
                 <canvas id="elevationChart"></canvas>
             </div>
 
-            <a href="Tour.gpx" download="Tour.gpx" class="btn">Download GPX File</a>
+            <a href="R2.gpx" download="Tour.gpx" class="btn">Download GPX File</a>
         </div>
     </div>
 
@@ -101,7 +101,7 @@
         const elevations = [];
 
         // Load specific GPX file for this page
-        new L.GPX('Tour.gpx', {
+        new L.GPX('R2.gpx', {
             async: true,
             polyline_options: { color: '#10b981', weight: 5, opacity: 0.85 }
         }).on('loaded', function(e) {
