@@ -1223,35 +1223,34 @@
 </div>
             
 
-<!-- ROUTE 22-->
-<div class="route-card">
-    <img src="Photos/S8.jpg" alt="Walk to Ettrick and Yarrow Show Circular " class="route-img">
-    <div class="route-content">
-        <h3>Walk to Ettrick and Yarrow Show – Short 8</h3>
-        
+<!-- ROUTE 22 -->
+            <div class="route-card">
+                <img src="Photos/S8.jpg" alt="Walk to Ettrick and Yarrow Show Circular" class="route-img">
+                <div class="route-content">
+                    <h3>Walk to Ettrick and Yarrow Show – Short 8</h3>
+                    
                     <div class="route-stats-grid">
-    <div class="stat-item">
-        <span class="stat-label">Distance</span>
-        <span class="stat-value">📏 14km</span>
-    </div>
-    <div class="stat-item">
-        <span class="stat-label">Elevation</span>
-        <span class="stat-value">⛰️ 170m</span>
-    </div>
-    <div class="stat-item">
-        <span class="stat-label">Est. Time</span>
-        <span class="stat-value">⏱️ 3.5 hrs</span>
-    </div>
-    <div class="stat-item">
-        <span class="stat-label">Surface</span>
-        <span class="stat-value"> Paths/Hill Trails</span>
-    </div>
-    <div class="stat-item stat-full-width">
-        <span class="stat-label">Difficulty</span>
-        <span class="stat-value">💪 Easy</span>
-    </div>
-</div>
-
+                        <div class="stat-item">
+                            <span class="stat-label">Distance</span>
+                            <span class="stat-value">📏 14km</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Elevation</span>
+                            <span class="stat-value">⛰️ 170m</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Est. Time</span>
+                            <span class="stat-value">⏱️ 3.5 hrs</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Surface</span>
+                            <span class="stat-value">🥾 Paths/Hill Trails</span>
+                        </div>
+                        <div class="stat-item stat-full-width">
+                            <span class="stat-label">Difficulty</span>
+                            <span class="stat-value">💪 Easy</span>
+                        </div>
+                    </div>
 
                     <div class="features-list">
                         <h4>Interesting Features Along the Way:</h4>
@@ -1261,87 +1260,184 @@
                     </div>
 
                     <a href="S8.html" class="btn">View Route Info & Interactive Map</a>
-</div>
-</div>
+                </div>
+            </div>
 
-      </div> <!-- Closes .routes-grid -->
+        </div> <!-- Closes .routes-grid -->
     </div> <!-- Closes .container -->
-    
+
     <footer>
         <p>&copy; 2026 Discover Selkirk Outdoors. Happy Exploring!<br>
         The Scottish Borders roads and trails are wonderful to explore, but conditions change. These route summaries are provided for guidance only—you are responsible for your own safety and navigation.</p>
     </footer>
-<!-- Leaflet & GPX Scripts -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-gpx/1.7.0/gpx.min.js"></script>
 
-<script>
-    // Initialize map centred on Selkirk & the surrounding valleys
-    const overviewMap = L.map('overview-map').setView([55.52, -2.95], 10);
+    <!-- Leaflet & GPX Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-gpx/1.7.0/gpx.min.js"></script>
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 18,
-        attribution: '© OpenStreetMap'
-    }).addTo(overviewMap);
+    <script>
+        // Initialize map centred on Selkirk & the surrounding valleys
+        const overviewMap = L.map('overview-map').setView([55.52, -2.95], 10);
 
-    // Prototype route list (Green = #10b981, Amber = #f59e0b, Red = #ef4444)
-    const festivalRoutes = [
-        { 
-            file: 'S8.gpx', 
-            title: 'Walk to Ettrick & Yarrow Show – Short 8', 
-            stats: '14 km • 170 m ascent • Easy',
-            url: 'S8.html', 
-            color: '#10b981' 
-        },
-        { 
-            file: 'M7.gpx', 
-            title: 'Medium Walk 7', 
-            stats: 'Moderate Grade',
-            url: 'M7.html', 
-            color: '#f59e0b' 
-        },
-        { 
-            file: 'H7.gpx', 
-            title: 'Ettrick Kirk to St Mary’s Kirkyard – Hard 7', 
-            stats: '18 km • 506 m ascent • Hard',
-            url: 'H7.html', 
-            color: '#ef4444' 
-        }
-    ];
-
-    // Load each GPX track onto the map
-    festivalRoutes.forEach(route => {
-        new L.GPX(route.file, {
-            async: true,
-            marker_options: { 
-                startIconUrl: '', 
-                endIconUrl: '', 
-                shadowUrl: '' 
-            },
-            polyline_options: {
-                color: route.color,
-                weight: 4,
-                opacity: 0.85
-            }
-        }).on('click', function(e) {
-            L.popup()
-                .setLatLng(e.latlng)
-                .setContent(`
-                    <div style="text-align:center; padding: 4px; min-width: 180px;">
-                        <strong style="color:#2c3e50; font-size:0.95rem;">${route.title}</strong><br>
-                        <span style="color:#64748b; font-size:0.8rem;">${route.stats}</span><br>
-                        <a href="${route.url}" style="display:inline-block; margin-top:8px; background:#10b981; color:white; padding:6px 12px; border-radius:5px; text-decoration:none; font-weight:bold; font-size:0.85rem;">
-                            View Walk Details →
-                        </a>
-                    </div>
-                `)
-                .openOn(overviewMap);
-        }).on('mouseover', function(e) {
-            e.layer.setStyle({ weight: 7, opacity: 1 });
-        }).on('mouseout', function(e) {
-            e.layer.setStyle({ weight: 4, opacity: 0.85 });
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+            attribution: '© OpenStreetMap'
         }).addTo(overviewMap);
-    });
-</script>
+
+        // Layer groups for Short / Moderate / Hard checkboxes
+        const gradeLayers = {
+            short: L.layerGroup().addTo(overviewMap),
+            moderate: L.layerGroup().addTo(overviewMap),
+            hard: L.layerGroup().addTo(overviewMap)
+        };
+
+        const allRouteItems = [];
+        const selector = document.getElementById('route-selector');
+
+        // All 22 Walking Festival routes with unique high-contrast colours & badges
+        const festivalRoutes = [
+            // SHORT WALKS (S1 - S8)
+            { code: 'S1', file: 'S1.gpx', grade: 'short', title: 'Dr John Muir Walk – Short 1', stats: '8 km • 196 m ascent • Easy', url: 'john-muir.html', color: '#2563eb' },
+            { code: 'S2', file: 'S2.gpx', grade: 'short', title: 'Lilliesleaf Circular – Short 2', stats: '11 km • 175 m ascent • Easy/Moderate', url: 'S2.html', color: '#059669' },
+            { code: 'S3', file: 'S3.gpx', grade: 'short', title: 'Selkirk Circular via Pot Loch & Lindean – Short 3', stats: '11 km • 330 m ascent • Short', url: 'S3.html', color: '#0891b2' },
+            { code: 'S4', file: 'S4.gpx', grade: 'short', title: 'Lindean Circular – Short 4', stats: '8 km • 126 m ascent • Easy', url: 'S4.html', color: '#16a34a' },
+            { code: 'S5', file: 'S5.gpx', grade: 'short', title: 'Selkirk South Circular – Short 5', stats: '12 km • 277 m ascent • Easy/Moderate', url: 'S5.html', color: '#0284c7' },
+            { code: 'S6', file: 'S6.gpx', grade: 'short', title: 'Ettrickbridge Circular – Short 6', stats: '11 km • 355 m ascent • Easy/Moderate', url: 'S6.html', color: '#0d9488' },
+            { code: 'S7', file: 'S7.gpx', grade: 'short', title: 'Selkirk West Circular – Short 7', stats: '8 km • 108 m ascent • Easy', url: 'S7.html', color: '#1d4ed8' },
+            { code: 'S8', file: 'S8.gpx', grade: 'short', title: 'Walk to Ettrick and Yarrow Show – Short 8', stats: '14 km • 170 m ascent • Easy', url: 'S8.html', color: '#15803d' },
+
+            // MODERATE WALKS (M1 - M7)
+            { code: 'M1', file: 'M1.gpx', grade: 'moderate', title: 'Selkirk North – Medium 1', stats: '13 km • 534 m ascent • Moderate', url: 'M1.html', color: '#d97706' },
+            { code: 'M2', file: 'M2.gpx', grade: 'moderate', title: 'Bowhill Circular – Medium 2', stats: '15 km • 200 m ascent • Moderate', url: 'M2.html', color: '#ea580c' },
+            { code: 'M3', file: 'M3.gpx', grade: 'moderate', title: 'Yarrowford via Three Brethren to Selkirk – Moderate 3', stats: '11 km • 414 m ascent • Moderate', url: 'M3.html', color: '#ca8a04' },
+            { code: 'M4', file: 'M4.gpx', grade: 'moderate', title: 'Melrose to Selkirk – Moderate 4', stats: '14.5 km • 497 m ascent • Moderate', url: 'M4.html', color: '#c2410c' },
+            { code: 'M5', file: 'M5.gpx', grade: 'moderate', title: 'St Mary’s Loch Circular – Moderate 5', stats: '16 km • 182 m ascent • Moderate', url: 'M5.html', color: '#b45309' },
+            { code: 'M6', file: 'M6.gpx', grade: 'moderate', title: 'Witchieknowe to Selkirk – Moderate 6', stats: '13 km • 234 m ascent • Easy/Moderate', url: 'M6.html', color: '#0369a1' },
+            { code: 'M7', file: 'M7.gpx', grade: 'moderate', title: 'Craig Douglas to St Mary’s Kirkyard – Moderate 7', stats: '10 km • 228 m ascent • Moderate', url: 'M7.html', color: '#4f46e5' },
+
+            // HARD WALKS (H1 - H7)
+            { code: 'H1', file: 'H1.gpx', grade: 'hard', title: 'Broad Law – Hard 1', stats: '18 km • 720 m ascent • Hard', url: 'H1.html', color: '#dc2626' },
+            { code: 'H2', file: 'H2.gpx', grade: 'hard', title: 'Selkirk Circular via Foulshiels & Three Brethren – Hard 2', stats: '17.5 km • 541 m ascent • Hard', url: 'H2.html', color: '#7c3aed' },
+            { code: 'H3', file: 'H3.gpx', grade: 'hard', title: 'White Coomb – Hard 3', stats: '12 km • 761 m ascent • Hard', url: 'H3.html', color: '#db2777' },
+            { code: 'H4', file: 'H4.gpx', grade: 'hard', title: 'Traquair to Selkirk – Hard 4', stats: '21 km • 725 m ascent • Hard', url: 'H4.html', color: '#9333ea' },
+            { code: 'H5', file: 'H5.gpx', grade: 'hard', title: 'Hawick to Selkirk via Borders Abbeys Way – Hard 5', stats: '20 km • 500 m ascent • Hard', url: 'H5.html', color: '#e11d48' },
+            { code: 'H6', file: 'H6.gpx', grade: 'hard', title: 'Yarrowford to Selkirk – Hard 6', stats: '12 km • 373 m ascent • Hard', url: 'H6.html', color: '#6d28d9' },
+            { code: 'H7', file: 'H7.gpx', grade: 'hard', title: 'Ettrick Kirk to St Mary’s Kirkyard – Hard 7', stats: '18 km • 506 m ascent • Hard', url: 'H7.html', color: '#b91c1c' }
+        ];
+
+        function buildPopupHtml(route) {
+            return `
+                <div style="text-align:center; padding: 4px; min-width: 200px;">
+                    <span style="display:inline-block; background:${route.color}; color:white; padding:2px 8px; border-radius:12px; font-size:0.75rem; font-weight:bold; margin-bottom:4px;">${route.code}</span><br>
+                    <strong style="color:#2c3e50; font-size:0.95rem;">${route.title}</strong><br>
+                    <span style="color:#64748b; font-size:0.8rem;">${route.stats}</span><br>
+                    <a href="${route.url}" style="display:inline-block; margin-top:8px; background:#10b981; color:white; padding:6px 12px; border-radius:5px; text-decoration:none; font-weight:bold; font-size:0.85rem;">
+                        View Walk Details →
+                    </a>
+                </div>
+            `;
+        }
+
+        function highlightRoute(activeItem) {
+            allRouteItems.forEach(item => {
+                if (item === activeItem) {
+                    item.track.setStyle({ weight: 7, opacity: 1 });
+                    item.track.bringToFront();
+                } else {
+                    item.track.setStyle({ weight: 3, opacity: 0.2 });
+                }
+            });
+        }
+
+        function resetRoutes() {
+            allRouteItems.forEach(item => {
+                item.track.setStyle({ weight: 4, opacity: 0.85 });
+            });
+            selector.value = '';
+        }
+
+        festivalRoutes.forEach((route, index) => {
+            // Populate dropdown menu
+            const option = document.createElement('option');
+            option.value = index;
+            option.textContent = `${route.code}: ${route.title}`;
+            selector.appendChild(option);
+
+            const popupHtml = buildPopupHtml(route);
+
+            const gpxTrack = new L.GPX(route.file, {
+                async: true,
+                marker_options: { startIconUrl: '', endIconUrl: '', shadowUrl: '' },
+                polyline_options: {
+                    color: route.color,
+                    weight: 4,
+                    opacity: 0.85
+                }
+            }).on('loaded', function(e) {
+                const center = e.target.getBounds().getCenter();
+                const badgeIcon = L.divIcon({
+                    className: 'route-badge',
+                    html: `<div style="background:${route.color}; color:white; border:2px solid white; border-radius:12px; padding:2px 6px; font-size:11px; font-weight:bold; box-shadow:0 2px 5px rgba(0,0,0,0.4); text-align:center; white-space:nowrap;">${route.code}</div>`,
+                    iconSize: [34, 22],
+                    iconAnchor: [17, 11]
+                });
+
+                const badgeMarker = L.marker(center, { icon: badgeIcon }).on('click', function() {
+                    highlightRoute(routeItem);
+                    L.popup().setLatLng(center).setContent(popupHtml).openOn(overviewMap);
+                });
+
+                badgeMarker.addTo(gradeLayers[route.grade]);
+                routeItem.badge = badgeMarker;
+                routeItem.center = center;
+            });
+
+            const routeItem = { track: gpxTrack, route: route };
+
+            gpxTrack.on('click', function(e) {
+                highlightRoute(routeItem);
+                L.popup().setLatLng(e.latlng).setContent(popupHtml).openOn(overviewMap);
+            }).on('mouseover', function() {
+                highlightRoute(routeItem);
+            }).on('mouseout', function() {
+                resetRoutes();
+            });
+
+            gpxTrack.addTo(gradeLayers[route.grade]);
+            allRouteItems.push(routeItem);
+        });
+
+        // Dropdown selection handler
+        selector.addEventListener('change', function(e) {
+            if (e.target.value === '') {
+                resetRoutes();
+                return;
+            }
+            const selected = allRouteItems[e.target.value];
+            const checkbox = document.getElementById(`filter-${selected.route.grade}`);
+            if (!checkbox.checked) {
+                checkbox.checked = true;
+                overviewMap.addLayer(gradeLayers[selected.route.grade]);
+            }
+            overviewMap.fitBounds(selected.track.getBounds(), { padding: [40, 40] });
+            highlightRoute(selected);
+            if (selected.center) {
+                L.popup().setLatLng(selected.center).setContent(buildPopupHtml(selected.route)).openOn(overviewMap);
+            }
+        });
+
+        overviewMap.on('popupclose', resetRoutes);
+
+        // Grade checkbox handlers
+        document.getElementById('filter-short').addEventListener('change', function(e) {
+            e.target.checked ? overviewMap.addLayer(gradeLayers.short) : overviewMap.removeLayer(gradeLayers.short);
+        });
+        document.getElementById('filter-moderate').addEventListener('change', function(e) {
+            e.target.checked ? overviewMap.addLayer(gradeLayers.moderate) : overviewMap.removeLayer(gradeLayers.moderate);
+        });
+        document.getElementById('filter-hard').addEventListener('change', function(e) {
+            e.target.checked ? overviewMap.addLayer(gradeLayers.hard) : overviewMap.removeLayer(gradeLayers.hard);
+        });
+    </script>
 </body>
 </html>
