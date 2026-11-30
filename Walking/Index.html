@@ -129,13 +129,29 @@
             font-size: 0.95rem;
         }
 
-        /* Live Overview Map & Legend */
-        #overview-map {
-            height: 550px;
-            width: 100%;
+       /* Map Controls & Legend */
+        .map-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+            background: #f8fafc;
+            padding: 12px 15px;
             border-radius: 8px;
             border: 1px solid #e2e8f0;
-            z-index: 1;
+        }
+
+        #route-selector {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #2c3e50;
+            min-width: 260px;
+            max-width: 100%;
         }
 
         .map-legend {
@@ -143,7 +159,6 @@
             justify-content: center;
             gap: 20px;
             flex-wrap: wrap;
-            margin-top: 15px;
             font-size: 0.9rem;
             font-weight: bold;
             color: #2c3e50;
@@ -152,16 +167,19 @@
         .legend-item {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
+            cursor: pointer;
         }
 
-        .legend-line {
-            display: inline-block;
-            width: 24px;
-            height: 4px;
-            border-radius: 2px;
-        }
-
+        /* Live Overview Map */
+        #overview-map {
+            height: 550px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            z-index: 1;
+        } 
         .section-title {
             text-align: center;
             margin-bottom: 30px;
@@ -309,18 +327,30 @@
     <div class="container">
 
     <!-- Festival Overview Map -->
-<div class="overview-card">
-    <h2>2027 Festival Routes Overview</h2>
-    <p>Zoom in and tap any route line on the map to view walk details and elevation profiles.</p>
-    
-    <div id="overview-map"></div>
+        <div class="overview-card">
+            <h2>2027 Festival Routes Overview</h2>
+            <p>Filter by grade, pick a walk from the dropdown, or tap any coloured line or badge on the map.</p>
+            
+            <div class="map-controls">
+                <select id="route-selector">
+                    <option value="">🔍 Highlight a specific walk...</option>
+                </select>
 
-    <div class="map-legend">
-        <div class="legend-item"><span class="legend-line" style="background: #10b981;"></span> Short / Easy</div>
-        <div class="legend-item"><span class="legend-line" style="background: #f59e0b;"></span> Medium / Moderate</div>
-        <div class="legend-item"><span class="legend-line" style="background: #ef4444;"></span> Hard / Long</div>
-    </div>
-</div>
+                <div class="map-legend">
+                    <label class="legend-item">
+                        <input type="checkbox" id="filter-short" checked> Short
+                    </label>
+                    <label class="legend-item">
+                        <input type="checkbox" id="filter-moderate" checked> Moderate
+                    </label>
+                    <label class="legend-item">
+                        <input type="checkbox" id="filter-hard" checked> Hard
+                    </label>
+                </div>
+            </div>
+
+            <div id="overview-map"></div>
+        </div>
 
         <h2 class="section-title">The Official routes for the 2027 Borders Walking Festival in Selkirk</h2>
         
@@ -1206,7 +1236,7 @@
     </div>
     <div class="stat-item">
         <span class="stat-label">Elevation</span>
-        <span class="stat-value">⛰️ 1m70</span>
+        <span class="stat-value">⛰️ 170m</span>
     </div>
     <div class="stat-item">
         <span class="stat-label">Est. Time</span>
