@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organiser Hub Schedule – Selkirk Walking Festival 2027</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #f4f7f6; color: #2c3e50; line-height: 1.5; }
+        nav { background: #2c3e50; padding: 15px 20px; color: white; }
+        .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        nav a { color: #10b981; text-decoration: none; font-weight: bold; }
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        .card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 30px; }
+        h1 { font-size: 1.8rem; margin-bottom: 6px; }
+        h2 { font-size: 1.25rem; margin-bottom: 12px; color: #2c3e50; }
+        .day-tabs { display: flex; gap: 10px; margin: 20px 0; }
+        .tab-btn { padding: 10px 20px; border: none; border-radius: 6px; background: #e2e8f0; color: #2c3e50; font-weight: bold; cursor: pointer; }
+        .tab-btn.active { background: #10b981; color: white; }
+        .chart-box { position: relative; height: 320px; width: 100%; }
+        
+        /* Swimlane Timeline Table */
+        .timeline-wrap { overflow-x: auto; margin-top: 15px; }
+        .timeline-table { width: 100%; border-collapse: collapse; min-width: 850px; font-size: 0.85rem; }
+        .timeline-table th, .timeline-table td { border: 1px solid #e2e8f0; padding: 8px; text-align: left; }
+        .timeline-table th { background: #f8fafc; color: #475569; }
+        .bar-track { position: relative; height: 26px; background: #f1f5f9; border-radius: 4px; width: 100%; }
+        .phase-bar { position: absolute; top: 3px; height: 20px; border-radius: 3px; font-size: 0.7rem; color: white; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; font-weight: bold; }
+        .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.85rem; margin-bottom: 12px; font-weight: 600; }
+        .dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <span><strong>Victoria Halls Hub Planner</strong> (Organiser View)</span>
+        <a href="Index.html">← Back to Festival Site</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <h1>Hub Occupancy & Walk Movement Schedule</h1>
+        <p style="color:#64748b;">Shows expected headcount at Victoria Halls in 15-minute slots, factoring in check-in (30m), bus transfers, walk duration, and post-walk refreshments (45m).</p>
+        
+        <div class="day-tabs">
+            <button class="tab-btn active" onclick="loadDay('Saturday', this)">Saturday</button>
+            <button class="tab-btn" onclick="loadDay('Sunday', this)">Sunday</button>
+        </div>
+
+        <h2>1. Total Walkers at Victoria Halls (Headcount Curve)</h2>
+        <div class="chart-box">
+            <canvas id="hubChart"></canvas>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>2. Walk-by-Walk Phase Timeline (07:30 – 18:30)</h2>
+        <div class="legend">
+            <span><i class="dot" style="background:#10b981;"></i>At Hub (Check-in / Return)</span>
+            <span><i class="dot" style="background:#f59e0b;"></i>Bus / Travel Transfer</span>
+            <span><i class="dot" style="background:#3b82f6;"></i>Out on Walk</span>
+        </div>
+        <div class="timeline-wrap">
+            <table class="timeline-table">
+                <thead>
+                    <tr>
+                        <th style="width: 24%;">Walk</th>
+                        <th style="width: 8%;">Walkers</th>
+                        <th style="width: 14%;">Hub Window</th>
+                        <th style="width: 54%;">Day Timeline (07:30 → 18:30)</th>
+                    </tr>
+                </thead>
+                <tbody id="timelineBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Schedule data: edit start times, durations (hours), travel (mins), and headcount here
+    const festivalSchedule = {
+        Saturday: [
+            { code: 'H7', name: 'Ettrick Kirk to St Mary’s', walkers: 18, walkStart: '09:30', durationHrs: 5.5, travelOutMins: 35, travelBackMins: 30 },
+            { code: 'H2', name: 'Foulshiels & Three Brethren', walkers: 20, walkStart: '09:00', durationHrs: 6.0, travelOutMins: 0, travelBackMins: 0 },
+            { code: 'M1', name: 'Selkirk North', walkers: 22, walkStart: '09:30', durationHrs: 4.5, travelOutMins: 0, travelBackMins: 0 },
+            { code: 'M5', name: 'St Mary’s Loch Circular', walkers: 20, walkStart: '10:00', durationHrs: 4.5, travelOutMins: 30, travelBackMins: 30 },
+            { code: 'S1', name: 'Dr John Muir Walk', walkers: 25, walkStart: '10:30', durationHrs: 2.25, travelOutMins: 0, travelBackMins: 0 },
+            { code: 'S8', name: 'Ettrick & Yarrow Show', walkers: 24, walkStart: '10:45', durationHrs: 3.5, travelOutMins: 0, travelBackMins: 15 }
+        ],
+        Sunday: [
+            { code: 'H4', name: 'Traquair to Selkirk', walkers: 16, walkStart: '09:15', durationHrs: 7.0, travelOutMins: 30, travelBackMins: 0 },
+            { code: 'M4', name: 'Melrose to Selkirk', walkers: 22, walkStart: '09:45', durationHrs: 5.0, travelOutMins: 20, travelBackMins: 0 },
+            { code: 'S4', name: 'Lindean Circular', walkers: 25, walkStart: '10:30', durationHrs: 2.5, travelOutMins: 0, travelBackMins: 0 }
+        ]
+    };
+
+    const CHECKIN_MINS = 30;
+    const DEBRIEF_MINS = 45;
+    const DAY_START = 7 * 60 + 30;  // 07:30 in minutes
+    const DAY_END = 18 * 60 + 30;   // 18:30 in minutes
+    let chartInstance = null;
+
+    function toMins(hhmm) {
+        const [h, m] = hhmm.split(':').map(Number);
+        return h * 60 + m;
+    }
+
+    function toTimeStr(mins) {
+        const h = Math.floor(mins / 60).toString().padStart(2, '0');
+        const m = Math.round(mins % 60).toString().padStart(2, '0');
+        return `${h}:${m}`;
+    }
+
+    function computePhases(w) {
+        const start = toMins(w.walkStart);
+        const hubLeave = start - w.travelOutMins;
+        const hubArriveAM = hubLeave - CHECKIN_MINS;
+        const walkEnd = start + (w.durationHrs * 60);
+        const hubReturnPM = walkEnd + w.travelBackMins;
+        const hubLeavePM = hubReturnPM + DEBRIEF_MINS;
+        return { hubArriveAM, hubLeave, start, walkEnd, hubReturnPM, hubLeavePM };
+    }
+
+    function loadDay(dayName, btn) {
+        if (btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        const walks = festivalSchedule[dayName];
+        const slots = [];
+        const hubCounts = [];
+
+        // Build 15-minute slots across the day
+        for (let t = DAY_START; t <= DAY_END; t += 15) {
+            slots.push(toTimeStr(t));
+            let count = 0;
+            walks.forEach(w => {
+                const p = computePhases(w);
+                const inMorningHub = (t >= p.hubArriveAM && t < p.hubLeave);
+                const inAfternoonHub = (t >= p.hubReturnPM && t < p.hubLeavePM);
+                if (inMorningHub || inAfternoonHub) count += w.walkers;
+            });
+            hubCounts.push(count);
+        }
+
+        // Render Headcount Chart
+        const ctx = document.getElementById('hubChart').getContext('2d');
+        if (chartInstance) chartInstance.destroy();
+        chartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: slots,
+                datasets: [{
+                    label: 'Walkers at Victoria Halls',
+                    data: hubCounts,
+                    borderColor: '#10b981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                    fill: true,
+                    stepped: true,
+                    borderWidth: 2,
+                    pointRadius: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, title: { display: true, text: 'People at Hub' } },
+                    x: { title: { display: true, text: 'Time of Day' } }
+                }
+            }
+        });
+
+        // Render Swimlane Timeline Table
+        const tbody = document.getElementById('timelineBody');
+        tbody.innerHTML = '';
+        const span = DAY_END - DAY_START;
+        const pct = m => Math.max(0, Math.min(100, ((m - DAY_START) / span) * 100));
+
+        walks.forEach(w => {
+            const p = computePhases(w);
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong>${w.code}:</strong> ${w.name}</td>
+                <td><strong>${w.walkers}</strong></td>
+                <td style="font-size:0.78rem; color:#475569;">
+                    AM: ${toTimeStr(p.hubArriveAM)}–${toTimeStr(p.hubLeave)}<br>
+                    PM: ${toTimeStr(p.hubReturnPM)}–${toTimeStr(p.hubLeavePM)}
+                </td>
+                <td>
+                    <div class="bar-track">
+                        <div class="phase-bar" style="left:${pct(p.hubArriveAM)}%; width:${pct(p.hubLeave)-pct(p.hubArriveAM)}%; background:#10b981;" title="AM Check-in"></div>
+                        ${w.travelOutMins > 0 ? `<div class="phase-bar" style="left:${pct(p.hubLeave)}%; width:${pct(p.start)-pct(p.hubLeave)}%; background:#f59e0b;" title="Bus Out"></div>` : ''}
+                        <div class="phase-bar" style="left:${pct(p.start)}%; width:${pct(p.walkEnd)-pct(p.start)}%; background:#3b82f6;" title="Walk">${toTimeStr(p.start)}–${toTimeStr(p.walkEnd)}</div>
+                        ${w.travelBackMins > 0 ? `<div class="phase-bar" style="left:${pct(p.walkEnd)}%; width:${pct(p.hubReturnPM)-pct(p.walkEnd)}%; background:#f59e0b;" title="Bus Back"></div>` : ''}
+                        <div class="phase-bar" style="left:${pct(p.hubReturnPM)}%; width:${pct(p.hubLeavePM)-pct(p.hubReturnPM)}%; background:#10b981;" title="PM Return"></div>
+                    </div>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    loadDay('Saturday');
+</script>
+</body>
+</html>
