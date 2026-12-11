@@ -74,7 +74,7 @@
                 <canvas id="elevationChart"></canvas>
             </div>
 
-            <a href="S6.gpx" download="S6.gpx" class="btn">Download GPX File</a>
+            <a href="S6a.gpx" download="S6a.gpx" class="btn">Download GPX File</a>
         </div>
     </div>
 
@@ -99,7 +99,7 @@
         const elevations = [];
 
         // Load specific GPX file for this page
-        new L.GPX('S6.gpx', {
+        new L.GPX('S6a.gpx', {
             async: true,
             polyline_options: { color: '#10b981', weight: 5, opacity: 0.85 }
         }).on('loaded', function(e) {
